@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste de Carregamento PDF - Magnific Decor</title>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            padding: 20px;
+            background: #F5E5CF;
+            color: #25330F;
+        }
+        .test-container {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border: 2px solid #B78C57;
+        }
+        .pdf-test {
+            width: 100%;
+            height: 500px;
+            border: 2px solid #B78C57;
+            border-radius: 10px;
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+        .info { background: #d1ecf1; color: #0c5460; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Teste de Carregamento PDF - Magnific Decor</h1>
+    
+    <div class="test-container">
+        <h2>📄 Teste 1: PDF Mesa Posta</h2>
+        <div id="status1" class="status info">Carregando PDF...</div>
+        <iframe id="pdf1" class="pdf-test" src="pdfs/✅CATALOGO MESA POSTA.pdf"></iframe>
+    </div>
+    
+    <div class="test-container">
+        <h2>📄 Teste 2: PDF Exemplo Velas</h2>
+        <div id="status2" class="status info">Carregando PDF...</div>
+        <iframe id="pdf2" class="pdf-test" src="pdfs/exemplo-velas-colecao-2024.pdf"></iframe>
+    </div>
+    
+    <div class="test-container">
+        <h2>🔍 Informações do Sistema</h2>
+        <div id="system-info"></div>
+    </div>
+
+    <script>
+        // Testar carregamento dos PDFs
+        function testPdfLoading() {
+            const pdf1 = document.getElementById('pdf1');
+            const pdf2 = document.getElementById('pdf2');
+            const status1 = document.getElementById('status1');
+            const status2 = document.getElementById('status2');
+            const systemInfo = document.getElementById('system-info');
+            
+            // Teste PDF 1
+            pdf1.onload = function() {
+                status1.className = 'status success';
+                status1.textContent = '✅ PDF Mesa Posta carregado com sucesso!';
+            };
+            
+            pdf1.onerror = function() {
+                status1.className = 'status error';
+                status1.textContent = '❌ Erro ao carregar PDF Mesa Posta';
+            };
+            
+            // Teste PDF 2
+            pdf2.onload = function() {
+                status2.className = 'status success';
+                status2.textContent = '✅ PDF Exemplo Velas carregado com sucesso!';
+            };
+            
+            pdf2.onerror = function() {
+                status2.className = 'status error';
+                status2.textContent = '❌ Erro ao carregar PDF Exemplo Velas';
+            };
+            
+            // Informações do sistema
+            systemInfo.innerHTML = `
+                <p><strong>Navegador:</strong> ${navigator.userAgent}</p>
+                <p><strong>Suporte a PDF:</strong> ${navigator.mimeTypes['application/pdf'] ? 'Sim' : 'Não'}</p>
+                <p><strong>URL atual:</strong> ${window.location.href}</p>
+                <p><strong>Protocolo:</strong> ${window.location.protocol}</p>
+            `;
+        }
+        
+        // Executar teste quando a página carregar
+        window.onload = testPdfLoading;
+        
+        // Teste adicional após 3 segundos
+        setTimeout(() => {
+            const status1 = document.getElementById('status1');
+            const status2 = document.getElementById('status2');
+            
+            if (status1.textContent.includes('Carregando')) {
+                status1.className = 'status error';
+                status1.textContent = '⏰ Timeout - PDF Mesa Posta não carregou em 3 segundos';
+            }
+            
+            if (status2.textContent.includes('Carregando')) {
+                status2.className = 'status error';
+                status2.textContent = '⏰ Timeout - PDF Exemplo Velas não carregou em 3 segundos';
+            }
+        }, 3000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste de Categorização - Magnific Decor</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-result {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid #B78C57;
+        }
+        .success { border-left-color: #28a745; }
+        .error { border-left-color: #dc3545; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Teste de Categorização - Magnific Decor</h1>
+    <div id="results"></div>
+
+    <script>
+        // Função de categorização (copiada do script.js)
+        function categorizePdfByFilename(filename) {
+            const filenameLower = filename.toLowerCase();
+            
+            // Casos especiais primeiro
+            if (filenameLower.includes('catalogo') && filenameLower.includes('mesa')) {
+                return 'mesa-posta';
+            }
+            
+            const categoryMap = {
+                'vela': 'velas',
+                'candle': 'velas',
+                'luz': 'iluminacao',
+                'light': 'iluminacao',
+                'iluminacao': 'iluminacao',
+                'luminaria': 'iluminacao',
+                'soldado': 'soldados',
+                'soldier': 'soldados',
+                'lamparina': 'lamparinas',
+                'candelabro': 'lamparinas',
+                'mesa': 'mesa-posta',
+                'table': 'mesa-posta',
+                'louca': 'mesa-posta',
+                'utensilio': 'mesa-posta',
+                'catalogo': 'mesa-posta',
+                'post': 'mesa-posta',
+                'caixa': 'caixas',
+                'box': 'caixas',
+                'organizador': 'caixas',
+                'arvore': 'arvores',
+                'tree': 'arvores',
+                'pinheiro': 'arvores',
+                'christmas': 'arvores',
+                'capa': 'capas',
+                'cover': 'capas',
+                'revestimento': 'capas',
+                'bola': 'bolas',
+                'ball': 'bolas',
+                'ornamento': 'bolas',
+                'fita': 'fitas',
+                'ribbon': 'fitas',
+                'laco': 'fitas',
+                'acabamento': 'acabamentos',
+                'finishing': 'acabamentos',
+                'detalhe': 'acabamentos',
+                'urso': 'ursos',
+                'bear': 'ursos',
+                'pelucia': 'ursos',
+                'papai': 'papai-noel',
+                'noel': 'papai-noel',
+                'santa': 'papai-noel',
+                'claus': 'papai-noel',
+                'decoracao': 'decoracao',
+                'decoration': 'decoracao',
+                'enfeite': 'decoracao'
+            };
+            
+            for (const [keyword, category] of Object.entries(categoryMap)) {
+                if (filenameLower.includes(keyword)) {
+                    return category;
+                }
+            }
+            
+            return 'decoracao'; // Categoria padrão
+        }
+
+        // Testes
+        const testFiles = [
+            '✅CATALOGO MESA POSTA.pdf',
+            'exemplo-velas-colecao-2024.pdf',
+            'arvores-natal-premium.pdf',
+            'iluminacao-led-natal.pdf',
+            'soldados-chumbo-vintage.pdf'
+        ];
+
+        const resultsDiv = document.getElementById('results');
+
+        testFiles.forEach(filename => {
+            const category = categorizePdfByFilename(filename);
+            const isCorrect = filename.includes('CATALOGO MESA') && category === 'mesa-posta' ||
+                            filename.includes('velas') && category === 'velas' ||
+                            filename.includes('arvores') && category === 'arvores' ||
+                            filename.includes('iluminacao') && category === 'iluminacao' ||
+                            filename.includes('soldados') && category === 'soldados';
+
+            const resultDiv = document.createElement('div');
+            resultDiv.className = `test-result ${isCorrect ? 'success' : 'error'}`;
+            resultDiv.innerHTML = `
+                <strong>📄 ${filename}</strong><br>
+                <strong>Categoria:</strong> ${category}<br>
+                <strong>Status:</strong> ${isCorrect ? '✅ Correto' : '❌ Incorreto'}
+            `;
+            resultsDiv.appendChild(resultDiv);
+        });
+
+        // Teste específico para o PDF da mesa posta
+        const mesaPdfTest = document.createElement('div');
+        mesaPdfTest.className = 'test-result success';
+        mesaPdfTest.innerHTML = `
+            <strong>🎯 Teste Específico - PDF Mesa Posta</strong><br>
+            <strong>Arquivo:</strong> ✅CATALOGO MESA POSTA.pdf<br>
+            <strong>Categoria Detectada:</strong> ${categorizePdfByFilename('✅CATALOGO MESA POSTA.pdf')}<br>
+            <strong>Status:</strong> ${categorizePdfByFilename('✅CATALOGO MESA POSTA.pdf') === 'mesa-posta' ? '✅ PDF será exibido na categoria Mesa Posta' : '❌ Erro na categorização'}
+        `;
+        resultsDiv.appendChild(mesaPdfTest);
+    </script>
+</body>
+</html>
